@@ -1,0 +1,1679 @@
+-- i release it 5 times a day
+getgenv().Cosmetics = true;
+local a = game:GetService("Players").LocalPlayer;
+local b = a.Character or a.CharacterAdded:Wait()
+local c = b:WaitForChild("Humanoid")
+local d = b:WaitForChild("HumanoidRootPart")
+local e = c:WaitForChild("Animator")
+local f = loadstring(game:HttpGet("https://raw.githubusercontent.com/skibiditoiletfan2007/ScriptPackages/refs/heads/main/ParticleHandlerAUT.lua"))()
+local g = loadstring(game:HttpGet("https://raw.githubusercontent.com/skibiditoiletfan2007/KOKUSENNN/refs/heads/main/LightningBolt.lua"))()
+local h = loadstring(game:HttpGet("https://raw.githubusercontent.com/skibiditoiletfan2007/KOKUSENNN/refs/heads/main/Trove.lua"))()
+print("Loading assets...")
+local i = "TSB/KingOfCurses"
+makefolder(i)
+local j = {
+	"blackflash",
+	"cleave",
+	"cleave_air",
+	"cleave_air_hit",
+	"descent",
+	"descent_start",
+	"domain",
+	"domain_break",
+	"downslam",
+	"downslam_impact",
+	"fire_arrow",
+	"fire_explode",
+	"fire_release",
+	"fuga_nuke",
+	"fuga",
+	"fuga_startup",
+	"heiandawn_aerial_hit",
+	"heiandawn_air",
+	"hit1",
+	"hit2",
+	"hit3",
+	"hit4",
+	"kamutoke",
+	"kamutoke_hit",
+	"kamutoke_start",
+	"m1",
+	"m2",
+	"m3",
+	"m4",
+	"sidedash",
+	"shrine_technique",
+	"shrine_grab",
+	"shrine_extend",
+	"shrine",
+	"ult",
+	"ult_end",
+	"ult_grind",
+	"ult_uppercut",
+	"ult_vl",
+	"wall",
+	"wall_windup"
+}
+for a, a in pairs(j) do
+	if not isfile(i .. "/" .. a .. ".mp3") then
+		local b = tick()
+		local b = request({
+			Url = "https://github.com/NotXz3l/Roblox-Scripts/TSB/JJK/The%20Strongest%20Of%20History/Assets" .. "/raw/main/" .. a .. ".mp3",
+			Method = "GET"
+		}).Body;
+		if b then
+			writefile(i .. "/" .. a .. ".mp3", b)
+		else
+			warn("'" .. a .. "' failed to load.")
+		end
+	end
+end;
+print("Loaded!")
+local i = a.PlayerGui;
+local j;
+repeat
+	game:GetService("RunService").RenderStepped:Wait()
+	for a, a in pairs(i:GetDescendants()) do
+		if a:IsA("Frame") and a.Name == "Hotbar" and a:FindFirstAncestor("Backpack") then
+			j = a
+		end
+	end
+until j;
+local k;
+repeat
+	game:GetService("RunService").RenderStepped:Wait()
+	for a, a in pairs(i:GetDescendants()) do
+		if a:IsA("UIGradient") and a.Name == "Empty" and a:FindFirstAncestor("Bar") then
+			k = a
+		end
+	end
+until k;
+local i = k.Parent;
+local l = i.Parent;
+local m = l.Parent.Glow;
+local n = k.Parent.Parent.Parent.Parent.TextLabel;
+local o = k.Parent.Parent.Parent.Parent.Ult;
+local o = {
+	["Normal Punch"] = "Demonic Arts",
+	["Consecutive Punches"] = "Cleave",
+	["Shove"] = "Fiendish Rush",
+	["Uppercut"] = "Supreme Martial Solution"
+}
+local function p(a)
+	if o[a.Name] then
+		a:SetAttribute("FakeName", o[a.Name])
+	end
+end;
+local o = {
+	["Death Counter"] = "World Cutting Slash",
+	["Table Flip"] = "Supreme Ultimatum",
+	["Serious Punch"] = "Fuga",
+	["Omni Directional Punch"] = "???"
+}
+local function q(a)
+	if o[a.Name] then
+		a:SetAttribute("FakeName", o[a.Name])
+	end
+end;
+k.Rotation = 90;
+k.Color = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(125, 0, 0)),
+	ColorSequenceKeypoint.new(1.00, Color3.fromRGB(255, 0, 0))
+})
+i.Image = "rbxassetid://17136251960"
+i.ImageColor3 = Color3.fromRGB(125, 0, 0)
+l.Image = "rbxassetid://17136251960"
+m.Image = "rbxassetid://17136251821"
+n.Font = Enum.Font.Fondamento;
+n.TextLabel.Font = Enum.Font.Fondamento;
+n.Text = "「Dawn of the Heian Era」"
+n.TextLabel.Text = "「Dawn of the Heian Era」"
+pcall(function()
+	game.ReplicatedStorage.Sukuna:Destroy()
+	workspace.Ambience:Destroy()
+end)
+local i = game:GetObjects("rbxassetid://123580993986284")[1]
+i.Parent = game.ReplicatedStorage;
+local function k(a, b)
+	for a, a in pairs(a:GetPlayingAnimationTracks()) do
+		if a.Animation.AnimationId:match(b) then
+			return a
+		end
+	end
+end;
+local function l()
+	if b then
+		for a, a in ipairs(b:GetChildren()) do
+			if a.Name == "NoRotate" then
+				a:Destroy()
+				break
+			end
+		end
+	end
+end;
+local function m()
+	task.spawn(function()
+		local a = b:WaitForChild("CameraRig")
+		a.AnimationController:Destroy()
+		a.camera.CFrame = (d.CFrame * CFrame.new(0, 5, 15))
+		a.camera:Remove()
+	end)
+end;
+local function n(a, b, c, d)
+	local c = Instance.new("Sound", c)
+	c.SoundId = getcustomasset("TSB/KingOfCurses/" .. a)
+	c.Volume = b;
+	c.TimePosition = d or 0;
+	c:Play()
+	c.Ended:Connect(function()
+		c.Volume = 0;
+		game:GetService("RunService").RenderStepped:Wait()
+		c:Destroy()
+	end)
+end;
+local function o(a, b)
+	local b = tostring(b):match("%d+")
+	local b = "rbxassetid://" .. b;
+	local c = Instance.new("Animation")
+	local d;
+	c.AnimationId = b;
+	d = a:LoadAnimation(c)
+	return d
+end;
+getgenv().Connections = {}
+local function r()
+	for a, a in pairs(getgenv().Connections) do
+		if typeof(a) == "RBXScriptConnection" then
+			a:Disconnect()
+		end
+	end
+end;
+local function s()
+	if getgenv().Connections then
+		r()
+	else
+		getgenv().Connections = {}
+	end
+end;
+function randomString()
+	local a = math.random(10, 20)
+	local b = {}
+	for a = 1, a do
+		b[a] = string.char(math.random(32, 126))
+	end;
+	return table.concat(b)
+end;
+local function s(a, b)
+	local c = randomString()
+	if getgenv().Connections then
+		getgenv().Connections[b .. c or #getgenv().Connections + 1] = a;
+		return a
+	end
+end;
+local function t(a, b)
+	b = 200;
+	local c = a.Character;
+	if not c then
+		return nil
+	end;
+	local c = c:FindFirstChild("HumanoidRootPart")
+	if not c then
+		return nil
+	end;
+	local d = nil;
+	local e = math.huge;
+	for f, f in ipairs(game.Players:GetPlayers()) do
+		if f ~= a then
+			local a = f.Character;
+			if a then
+				local f = a:FindFirstChildOfClass("Humanoid")
+				local g = a:FindFirstChild("HumanoidRootPart")
+				if f and f.Health > 0 and g then
+					local c = (g.Position - c.Position).Magnitude;
+					if c < e and c <= b then
+						e = c;
+						d = a
+					end
+				end
+			end
+		end
+	end;
+	if d then
+		return d
+	end;
+	local b = workspace:FindFirstChild("Live")
+	if b then
+		for b, b in ipairs(b:GetChildren()) do
+			if b:IsA("Model") then
+				if b:GetAttribute("LastHit") == a.Name then
+					if b:FindFirstChild("HumanoidRootPart") then
+						return b
+					end
+				end
+			end
+		end
+	end;
+	return nil
+end;
+local function u(a)
+	return a:FindFirstChild("RootAttachment") or Instance.new("Attachment", a)
+end;
+local function v(a)
+	local a = a or {}
+	local b = a.Start or Vector3.new(0, 0, 0)
+	local c = a.End or Vector3.new(0, 0, 0)
+	local d = a.Amount or 12;
+	if not a.Color then
+		local a = Color3.fromRGB(125, 0, 0)
+	end;
+	local e = Instance.new("Attachment")
+	e.Position = b;
+	e.Archivable = false;
+	e.Parent = workspace.Terrain;
+	local b = Instance.new("Attachment")
+	b.Position = c;
+	b.Archivable = false;
+	b.Parent = workspace.Terrain;
+	local c = g.new(e, b, d)
+	c.Color = Color3.fromRGB(125, 0, 0)
+	c.MinRadius = 0;
+	c.MaxRadius = 2.5;
+	c.PulseLength = 1.5;
+	c.PulseSpeed = 4;
+	c.Thickness = 0.6;
+	c.FadeLength = 0.25;
+	c.AnimationSpeed = 8;
+	if a.Info then
+		for a, b in pairs(a.Info) do
+			c[a] = b
+		end
+	end;
+	return c, function(a, d)
+		local f = c;
+		if getmetatable(f) then
+			c:DestroyDissipate(a, d)
+		end;
+		e:Destroy()
+		b:Destroy()
+	end
+end;
+task.spawn(function()
+	local a = game:GetService("Players")
+	local c = game:GetService("TweenService")
+	local g = game:GetService("UserInputService")
+	local a = a.LocalPlayer;
+	local a = a.PlayerGui;
+	local h = a.Hotbar.Backpack.Hotbar;
+	local a = a.Hotbar.Backpack.LocalScript.Cooldown;
+	local j = h["5"]
+	local k = j:Clone()
+	local l = k.Base;
+	k.Name = "BlinkSubSkill"
+	k.Parent = h;
+	k.Visible = true;
+	k.Position = UDim2.new(j.Base.Position.X.Scale, j.Base.Position.X.Offset, j.Base.Position.Y.Scale, j.Base.Position.Y.Offset)
+	l.Reuse.Visible = false;
+	l.ToolName.Text = "Blink"
+	if l:FindFirstChild("Number") then
+		l.Number.Text = "R"
+		if l.Number:FindFirstChild("Number") then
+			l.Number.Number.Text = "R"
+		end
+	end;
+	local function h()
+		local a = o(e, 17838006839)
+		a.Priority = Enum.AnimationPriority.Action3;
+		a:Play(0.1)
+		task.delay(0.3, function()
+			if a then
+				a:Stop(0.4)
+			end
+		end)
+		local a = i.TeleportFX:Clone()
+		a.Parent = d;
+		a.CFrame = d.CFrame + d.CFrame.LookVector;
+		f.EmitFromAttribute(a)
+		f.DestroyByMaxLifetime(a)
+		local a = RaycastParams.new()
+		a.FilterType = Enum.RaycastFilterType.Exclude;
+		a.FilterDescendantsInstances = {
+			b,
+			workspace.Live,
+			workspace.Thrown,
+			workspace.Map
+		}
+		local b = b.Humanoid.MoveDirection.Magnitude == 0 and d.CFrame.LookVector or b.Humanoid.MoveDirection;
+		local c = 15;
+		local a = workspace:Raycast(d.Position, b * c, a)
+		if a then
+			c = (d.Position - a.Position).Magnitude
+		end;
+		hrp.CFrame += b.Unit * c
+	end;
+	local function b()
+		if l:FindFirstChild("Cooldown") then
+			return
+		end;
+		local a = a:Clone()
+		a.Parent = l;
+		c:Create(a, TweenInfo.new(3, Enum.EasingStyle.Linear), {
+			Size = UDim2.new(1, 0, 0, 0)
+		}):Play()
+		task.delay(3, function()
+			if a then
+				a:Destroy()
+			end
+		end)
+	end;
+	s(g.InputBegan:Connect(function(a, c)
+		if c then
+			return
+		end;
+		if a.KeyCode == Enum.KeyCode.R and not l:FindFirstChild("Cooldown") then
+			h()
+			b()
+		end
+	end), "BlinkKeybind")
+	s(l.MouseButton1Click:Connect(function()
+		if not l:FindFirstChild("Cooldown") then
+			h()
+			b()
+		end
+	end), "BlinkClick")
+end)
+task.spawn(function()
+	local a = game:GetService("Players")
+	local c = game:GetService("TweenService")
+	local e = game:GetService("UserInputService")
+	local a = a.LocalPlayer;
+	local a = a.PlayerGui;
+	local g = a.Hotbar.Backpack.Hotbar;
+	local a = a.Hotbar.Backpack.LocalScript.Cooldown;
+	local h = g["6"]
+	local j = h:Clone()
+	local k = j.Base;
+	j.Name = "ShrineSubSkill"
+	j.Parent = g;
+	j.Visible = true;
+	j.Position = UDim2.new(h.Base.Position.X.Scale, h.Base.Position.X.Offset, h.Base.Position.Y.Scale, h.Base.Position.Y.Offset)
+	k.Reuse.Visible = true;
+	k.Reuse.Font = Enum.Font.Merriweather;
+	k.Reuse.Reuse.Font = Enum.Font.Merriweather;
+	k.ToolName.Text = "Shrine Technique"
+	if k:FindFirstChild("Number") then
+		k.Number.Text = "Z"
+		if k.Number:FindFirstChild("Number") then
+			k.Number.Number.Text = "Z"
+		end
+	end;
+	local function g()
+		b:SetAttribute("Sukuna_SHRINEACTIVE", true)
+		local a = i.Aura:Clone()
+		a.Parent = d;
+		a.CFrame = d.CFrame + d.CFrame.LookVector;
+		f.EmitFromAttribute(a)
+		f.DestroyByMaxLifetime(a)
+		d.Anchored = true;
+		n("shrine_technique.mp3", 2, d)
+		b.Communicate:FireServer(unpack({
+			[1] = {
+				["Tool"] = game:GetService("Players").LocalPlayer.Backpack["Normal Punch"],
+				["Goal"] = "Console Move"
+			}
+		}))
+		task.delay(0.4, function()
+			local a = i.TeleportFX:Clone()
+			a.Parent = d;
+			a.CFrame = d.CFrame + d.CFrame.LookVector;
+			f.EmitFromAttribute(a)
+			f.DestroyByMaxLifetime(a)
+			local a = 150 * 0.3;
+			local a = d.CFrame + (d.CFrame.LookVector * a)
+			game:GetService("TweenService"):Create(d, TweenInfo.new(0.5, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out), {
+				CFrame = a
+			}):Play()
+		end)
+		task.delay(0.6, function()
+			n("heiandawn_aerial_hit.mp3", 2, workspace)
+			d.Anchored = false;
+			local a = i.HeianDawn.Hit:Clone()
+			a.Parent = d;
+			a.CFrame = d.CFrame * CFrame.new(0, 0, -5) + d.CFrame.LookVector;
+			f.EmitFromAttribute(a)
+			f.DestroyByMaxLifetime(a)
+			local a = i.HeianDawn.Projectile:Clone()
+			a.Parent = workspace.Thrown;
+			local c = a.PrimaryPart or a:FindFirstChildWhichIsA("BasePart")
+			local e = {}
+			for a, a in ipairs(a:GetChildren()) do
+				if a:IsA("BasePart") and a ~= c then
+					e[a] = c.CFrame:ToObjectSpace(a.CFrame)
+				end
+			end;
+			local f;
+			f = game:GetService("RunService").Heartbeat:Connect(function()
+				for a, b in pairs(e) do
+					a.CFrame = c.CFrame * b
+				end
+			end)
+			c.CFrame = d.CFrame * CFrame.new(0, 0, -4) * CFrame.Angles(0, 0, math.rad(90))
+			local c = game.TweenService:Create(c, TweenInfo.new(2, Enum.EasingStyle.Linear, Enum.EasingDirection.Out), {
+				CFrame = c.CFrame + (d.CFrame.LookVector * 800)
+			})
+			c:Play()
+			c.Completed:Connect(function()
+				f:Disconnect()
+				a:Destroy()
+			end)
+			task.delay(1, function()
+				b:SetAttribute("Sukuna_SHRINEACTIVE", false)
+			end)
+		end)
+	end;
+	local function b()
+		if k:FindFirstChild("Cooldown") then
+			return
+		end;
+		local a = a:Clone()
+		a.Parent = k;
+		c:Create(a, TweenInfo.new(8, Enum.EasingStyle.Linear), {
+			Size = UDim2.new(1, 0, 0, 0)
+		}):Play()
+		task.delay(8, function()
+			if a then
+				a:Destroy()
+			end
+		end)
+	end;
+	s(e.InputBegan:Connect(function(a, c)
+		if c then
+			return
+		end;
+		if a.KeyCode == Enum.KeyCode.Z and not k:FindFirstChild("Cooldown") then
+			g()
+			b()
+		end
+	end), "ShrineKeybind")
+	s(k.MouseButton1Click:Connect(function()
+		if not k:FindFirstChild("Cooldown") then
+			g()
+			b()
+		end
+	end), "ShrineClick")
+end)
+for a, a in pairs(j:GetChildren()) do
+	local a = a:FindFirstChild("Base")
+	local b = a and a:FindFirstChild("Number")
+	local a = a and a:FindFirstChild("ToolName")
+	if b then
+		b.Font = Enum.Font.Arimo
+	end;
+	if a then
+		a.Font = Enum.Font.Bodoni
+	end
+end;
+for a, a in pairs(a.Backpack:GetChildren()) do
+	p(a)
+end;
+if getgenv().Cosmetics then
+	pcall(function()
+		for a, a in ipairs(b:GetDescendants()) do
+			if a:IsA("Accessory") or a:IsA("CharacterMesh") then
+				a:Destroy()
+			end
+		end;
+		b.Head.face:Destroy()
+	end)
+	local a = i.Cosmetic;
+	a.Parent = b;
+	for a, a in ipairs(a:GetChildren()) do
+		if a:IsA("Model") then
+			local c = a.Name;
+			local d = b:FindFirstChild(c)
+			if d and d:IsA("BasePart") then
+				local b = Instance.new("Weld")
+				b.Part0 = a.Container;
+				b.Part1 = d;
+				b.Parent = a.Container;
+				a.Parent = d
+			end;
+			if c:lower():find("marking") then
+				local c = c:gsub("Marking%s*", "")
+				local b = b:FindFirstChild(c)
+				if b and b:IsA("BasePart") then
+					local c = Instance.new("Weld")
+					c.Part0 = a.Container;
+					c.Part1 = b;
+					c.Parent = a.Container;
+					a.Parent = b
+				end
+			end
+		end
+	end;
+	a:Destroy()
+	s(game:GetService("RunService").Heartbeat:Connect(function()
+		for a, a in ipairs(b:GetChildren()) do
+			if a:IsA("BasePart") and a:IsDescendantOf(b) and not a:IsA("Accessory") then
+				local b = a.Name:lower()
+				if b:find("head") or b:find("torso") or b:find("arm") or b:find("leg") then
+					task.spawn(function()
+						a.Transparency = 1
+					end)
+				end
+			end
+		end
+	end), "RS")
+end;
+s(b:GetAttributeChangedSignal("Ulted"):Connect(function()
+	for a, a in pairs(a.Backpack:GetChildren()) do
+		p(a)
+	end;
+	local b = b:FindFirstChild("Counter")
+	if b then
+		b:GetPropertyChangedSignal("Parent"):Wait()
+		for a, a in pairs(a.Backpack:GetChildren()) do
+			p(a)
+		end
+	end
+end), "MoveSwitch")
+s(a.Backpack.ChildAdded:Connect(function(b)
+	if b.Name == "Death Counter" then
+		for a, a in pairs(a.Backpack:GetChildren()) do
+			q(a)
+		end
+	end
+end), "UltimateMoves")
+s(b.Humanoid.AnimationPlayed:Connect(function(a)
+	if a.Animation.AnimationId == "rbxassetid://10469493270" then
+		a:AdjustWeight(-99999, 0)
+		local a = o(e, 17889458563)
+		a.Priority = Enum.AnimationPriority.Action4;
+		a:Play(.1)
+		n("m1.mp3", 2, d)
+	end
+end), "M1")
+s(b.Humanoid.AnimationPlayed:Connect(function(a)
+	if a.Animation.AnimationId == "rbxassetid://10469630950" then
+		a:AdjustWeight(-99999, 0)
+		for a, a in ipairs(b.Humanoid:GetPlayingAnimationTracks()) do
+			if a.Animation.AnimationId == "rbxassetid://17889458563" then
+				a:Stop(.15)
+			end
+		end;
+		local a = o(e, 17325510002)
+		a.Priority = Enum.AnimationPriority.Action4;
+		a:Play(.1)
+		n("m2.mp3", 2, d)
+	end
+end), "M2")
+s(b.Humanoid.AnimationPlayed:Connect(function(a)
+	if a.Animation.AnimationId == "rbxassetid://10469639222" then
+		a:AdjustWeight(-99999, 0)
+		for a, a in ipairs(b.Humanoid:GetPlayingAnimationTracks()) do
+			if a.Animation.AnimationId == "rbxassetid://17325510002" then
+				a:Stop(.15)
+			end
+		end;
+		local a = o(e, 15162694192)
+		a.Priority = Enum.AnimationPriority.Action4;
+		a:Play(.1)
+		n("m3.mp3", 2, d)
+		task.delay(.2, function()
+			local a = i.LMB.Dismantle:Clone()
+			a.Parent = d;
+			a.CFrame = d.CFrame * CFrame.new(-1, 0, -3.25)
+			f.EmitFromAttribute(a)
+			f.DestroyByMaxLifetime(a)
+		end)
+	end
+end), "M3")
+s(b.Humanoid.AnimationPlayed:Connect(function(a)
+	if a.Animation.AnimationId == "rbxassetid://10469643643" then
+		a:AdjustWeight(-99999, 0)
+		for a, a in ipairs(b.Humanoid:GetPlayingAnimationTracks()) do
+			if a.Animation.AnimationId == "rbxassetid://15162694192" then
+				a:Stop(.15)
+			end
+		end;
+		local a = o(e, 94353845974131)
+		a.Priority = Enum.AnimationPriority.Action4;
+		a:Play(.1)
+		a:AdjustSpeed(.8)
+		n("m4.mp3", 2, d)
+	end
+end), "M4")
+s(c.AnimationPlayed:Connect(function(a)
+	if a.Animation.AnimationId == "rbxassetid://10503381238" then
+		a:AdjustWeight(-99999, 0)
+		for a, a in ipairs(c:GetPlayingAnimationTracks()) do
+			if a.Animation.AnimationId == "rbxassetid://15162694192" then
+				a:Stop(.15)
+			end
+		end;
+		local a = o(e, 136370737633649)
+		a:Play(.1)
+		a.Priority = Enum.AnimationPriority.Action4;
+		a:AdjustSpeed(1.2)
+		a.TimePosition = 1;
+		task.delay(0.3, a.Stop, a, 1)
+	end
+end), "Uppercut")
+s(b.Humanoid.AnimationPlayed:Connect(function(a)
+	if a.Animation.AnimationId == "rbxassetid://10470104242" then
+		a:AdjustWeight(-99999, 0)
+		for a, a in ipairs(c:GetPlayingAnimationTracks()) do
+			if a.Animation.AnimationId == "rbxassetid://15162694192" then
+				a:Stop(.15)
+			end
+		end;
+		local a = o(e, 17799224866)
+		a.Priority = Enum.AnimationPriority.Action4;
+		a:Play(.1)
+		a:AdjustSpeed(1.4)
+		a.TimePosition = 1.8;
+		n("downslam.mp3", 2, d)
+		task.delay(0.3333333333333333, function()
+			n("downslam_impact.mp3", 2, d)
+			local a = i.LMB.Slam:Clone()
+			a.Parent = d;
+			local b = CFrame.new(0, 0, -3.25)
+			local c = d.CFrame;
+			if not c then
+				return
+			end;
+			c = c * b;
+			local b = Vector3.new(0, -8, 0)
+			local d = RaycastParams.new()
+			d.FilterType = Enum.RaycastFilterType.Include;
+			d.FilterDescendantsInstances = {
+				workspace.Map
+			}
+			local b = workspace:Raycast(c.Position, b, d)
+			if b then
+				local b = b.Position + b.Normal * 0.125;
+				a.CFrame = CFrame.new(b)
+				f.EmitFromAttribute(a)
+				f.DestroyByMaxLifetime(a)
+			end
+		end)
+	end
+end), "Downslam")
+s(b.Humanoid.AnimationPlayed:Connect(function(a)
+	if a.Animation.AnimationId == "rbxassetid://17859055671" then
+		a:AdjustWeight(-99999, 0)
+		local a = o(e, 129651400898906)
+		a.Priority = Enum.AnimationPriority.Action4;
+		a:Play(.1)
+	end
+end), "DownslamF1")
+s(b.Humanoid.AnimationPlayed:Connect(function(a)
+	if a.Animation.AnimationId == "rbxassetid://17858878027" then
+		a:AdjustWeight(-99999, 0)
+		local a = o(e, 14798608838)
+		a.Priority = Enum.AnimationPriority.Action4;
+		a:Play(.1)
+		a:AdjustSpeed(1.5)
+		local a = i.LMB.Finishers.CleaveSlam:Clone()
+		a.Parent = d;
+		a.CFrame = d.CFrame * CFrame.new(0, 0, -4) * CFrame.Angles(-1.5707963267948966, 0, -1.5707963267948966)
+		for a, a in ipairs(a:GetDescendants()) do
+			if a:IsA("ParticleEmitter") then
+				a.Enabled = true
+			end
+		end;
+		task.wait(.6)
+		game.Debris:AddItem(a, 1)
+		for a, a in ipairs(a:GetDescendants()) do
+			if a:IsA("ParticleEmitter") then
+				a.Enabled = false
+			end
+		end;
+		local a = i.LMB.Finishers.FinalCleave:Clone()
+		a.Parent = d;
+		a.CFrame = d.CFrame * CFrame.new(-6, 0, -4) * CFrame.Angles(-1.5707963267948966, 0, -1.5707963267948966)
+		f.EmitFromAttribute(a)
+		f.DestroyByMaxLifetime(a)
+	end
+end), "DownslamF2")
+s(b.Humanoid.AnimationPlayed:Connect(function(a)
+	if a.Animation.AnimationId == "rbxassetid://17858997926" then
+		a:AdjustWeight(-99999, 0)
+		local a = o(e, 18464372850)
+		a.Priority = Enum.AnimationPriority.Action4;
+		a:Play(0.1)
+		a.TimePosition = 1.6
+	end
+end), "DownslamF3")
+s(b.Humanoid.AnimationPlayed:Connect(function(a)
+	if a.Animation.AnimationId == "rbxassetid://17859015788" then
+		a:AdjustWeight(-99999, 0)
+		local a = o(e, 18464362124)
+		a.Priority = Enum.AnimationPriority.Action4;
+		a:Play(.1)
+		a.TimePosition = 1
+	end
+end), "DownslamF4")
+s(b:GetAttributeChangedSignal("LastM1Hitted"):Connect(function(a)
+	local a = (b:GetAttribute("LastM1Hitted") or ""):match("^(.-);;")
+	local a = workspace.Live:FindFirstChild(a).HumanoidRootPart;
+	local b = k(e, 17889458563)
+	local c = k(e, 17325510002)
+	local g = k(e, 15162694192)
+	local h = k(e, 94353845974131)
+	local j = k(e, 10470104242)
+	local e = k(e, 10503381238)
+	if e then
+	elseif b then
+		n("hit1.mp3", 2, a)
+		local b = i.LMB.Hit:Clone()
+		b.Parent = a;
+		b.CFrame = a.CFrame + d.CFrame.LookVector;
+		f.EmitFromAttribute(b)
+		f.DestroyByMaxLifetime(b)
+	elseif c then
+		n("hit2.mp3", 2, a)
+		local b = i.LMB.Hit:Clone()
+		b.Parent = a;
+		b.CFrame = a.CFrame + d.CFrame.LookVector;
+		f.EmitFromAttribute(b)
+		f.DestroyByMaxLifetime(b)
+	elseif g then
+		n("hit3.mp3", 2, a)
+		local b = i.LMB.Hit:Clone()
+		b.Parent = a;
+		b.CFrame = a.CFrame + d.CFrame.LookVector;
+		f.EmitFromAttribute(b)
+		f.DestroyByMaxLifetime(b)
+	elseif h then
+		n("hit4.mp3", 2, a)
+		local b = i.LMB.Heavy:Clone()
+		b.Parent = a;
+		b.CFrame = a.CFrame + d.CFrame.LookVector;
+		f.EmitFromAttribute(b)
+		f.DestroyByMaxLifetime(b)
+	elseif j then
+		local b = i.LMB.Heavy:Clone()
+		b.Parent = a;
+		b.CFrame = a.CFrame + d.CFrame.LookVector;
+		f.EmitFromAttribute(b)
+		f.DestroyByMaxLifetime(b)
+	end
+end), "Hits")
+s(b.Humanoid.AnimationPlayed:Connect(function(a)
+	if a.Animation.AnimationId == "rbxassetid://10479335397" then
+		a:AdjustWeight(-99999, 0)
+		for a, a in ipairs(b.Humanoid:GetPlayingAnimationTracks()) do
+			if not a.Animation.AnimationId == "rbxassetid://10479335397" then
+				a:Stop(-14)
+			end
+		end;
+		local b = o(e, 82694531595019)
+		b.Priority = Enum.AnimationPriority.Action4;
+		b:Play(.1)
+		b:AdjustSpeed(1.2)
+		b.TimePosition = .3;
+		n("descent_start.mp3", 2, d)
+		task.wait(.2)
+		a:AdjustSpeed(0)
+		repeat
+			task.wait()
+		until a.TimePosition >= .3;
+		a:AdjustSpeed(1)
+		b:AdjustSpeed(2)
+		n("descent.mp3", 2, d)
+		local a = i.Descent.Slam:Clone()
+		a.Parent = d;
+		local b = CFrame.new(1, 0, -2)
+		local c = d.CFrame;
+		if not c then
+			return
+		end;
+		c = c * b;
+		local b = Vector3.new(0, -8, 0)
+		local d = RaycastParams.new()
+		d.FilterType = Enum.RaycastFilterType.Include;
+		d.FilterDescendantsInstances = {
+			workspace.Map
+		}
+		local b = workspace:Raycast(c.Position, b, d)
+		if b then
+			local b = b.Position + b.Normal * 0.125;
+			a.CFrame = CFrame.new(b)
+			f.EmitFromAttribute(a)
+			f.DestroyByMaxLifetime(a)
+		end
+	end
+end), "Dash")
+s(b.Humanoid.AnimationPlayed:Connect(function(a)
+	if a.Animation.AnimationId == "rbxassetid://10491993682" then
+		a:AdjustWeight(-99999, 0)
+		local a = o(e, 108974035701442)
+		a.Priority = Enum.AnimationPriority.Action4;
+		a:Play(.1)
+		a:AdjustSpeed(1.3)
+		a.TimePosition = 1.8;
+		task.delay(1.1, function()
+			a:Stop(.3)
+		end)
+	end
+end), "Backdash")
+s(b.DescendantAdded:Connect(function(a)
+	if a:IsA("Sound") then
+		if a.SoundId == "rbxassetid://3183222154" or a.SoundId == "rbxassetid://15955559676" or a.SoundId == "rbxassetid://10457021115" then
+			a.Volume = 0;
+			game:GetService("RunService").RenderStepped:Wait()
+			a:Destroy()
+		end
+	elseif a:IsA("Accessory") and a.Name == "BarrageBind" then
+		a:SetAttribute("Times", nil)
+	end
+end), "Remover")
+s(b.Humanoid.AnimationPlayed:Connect(function(a)
+	if a.Animation.AnimationId == "rbxassetid://10468665991" then
+		a:AdjustWeight(-99999, 0)
+		if not b:GetAttribute("Sukuna_SHRINEACTIVE") then
+			if b.Humanoid.FloorMaterial ~= Enum.Material.Air then
+				local a = o(e, 18896127525)
+				a.Priority = Enum.AnimationPriority.Action4;
+				a:Play(0.1)
+				a:AdjustSpeed(1.8)
+			else
+				n("heiandawn_air.mp3", 2, d)
+				local a = i.HeianDawn.Spin:Clone()
+				a.Parent = d;
+				a.CFrame = d.CFrame + d.CFrame.LookVector;
+				f.EmitFromAttribute(a)
+				f.DestroyByMaxLifetime(a)
+				local a = o(e, 101588604872680)
+				a.Priority = Enum.AnimationPriority.Action4;
+				a:Play(0.1)
+				a:AdjustSpeed(2)
+				task.delay(.5, function()
+					a:Stop(.2)
+					local a = o(e, 12509505723)
+					a.Priority = Enum.AnimationPriority.Action4;
+					a:Play(0.1)
+					a:AdjustSpeed(1.5)
+					a.TimePosition = .4;
+					n("heiandawn_aerial_hit.mp3", 2, workspace)
+					local a = i.HeianDawn.Hit:Clone()
+					a.Parent = d;
+					a.CFrame = d.CFrame * CFrame.new(0, 0, -3.25) + d.CFrame.LookVector;
+					f.EmitFromAttribute(a)
+					f.DestroyByMaxLifetime(a)
+					local a = i.HeianDawn.Projectile:Clone()
+					a.Parent = workspace.Thrown;
+					local b = a.PrimaryPart or a:FindFirstChildWhichIsA("BasePart")
+					local c = {}
+					for a, a in ipairs(a:GetChildren()) do
+						if a:IsA("BasePart") and a ~= b then
+							c[a] = b.CFrame:ToObjectSpace(a.CFrame)
+						end
+					end;
+					local e;
+					e = game:GetService("RunService").Heartbeat:Connect(function()
+						for a, c in pairs(c) do
+							a.CFrame = b.CFrame * c
+						end
+					end)
+					b.CFrame = d.CFrame * CFrame.new(0, 0, -4) * CFrame.Angles(0, 0, math.rad(90))
+					local b = game.TweenService:Create(b, TweenInfo.new(2, Enum.EasingStyle.Linear, Enum.EasingDirection.Out), {
+						CFrame = b.CFrame + (d.CFrame.LookVector * 800)
+					})
+					b:Play()
+					b.Completed:Connect(function()
+						e:Disconnect()
+						a:Destroy()
+					end)
+				end)
+				local function a(a, c)
+					local d = RaycastParams.new()
+					d.FilterDescendantsInstances = {
+						b
+					}
+					d.FilterType = Enum.RaycastFilterType.Blacklist;
+					return workspace:Raycast(a, c, d)
+				end;
+				local b = d:FindFirstChild("RootAttachment")
+				if not b then
+					b = Instance.new("Attachment")
+					b.Name = "RootAttachment"
+					b.Parent = d
+				end;
+				local c = i.Gyros.Rotation:Clone()
+				c.Attachment0 = b;
+				c.Parent = d;
+				c.Enabled = true;
+				local f = i.Gyros.Position:Clone()
+				f.Attachment0 = b;
+				f.Parent = d;
+				f.Position = d.Position;
+				f.Enabled = true;
+				local g = i.Gyros.VerticalVelocity:Clone()
+				g.Attachment0 = b;
+				g.Parent = d;
+				g.MaxForce = 50000;
+				g.LineDirection = Vector3.new(0, 1, 0)
+				g.Enabled = true;
+				local b = 3;
+				local h = os.clock()
+				repeat
+					task.wait()
+					if not d.Parent then
+						flightConn:Disconnect()
+						return
+					end;
+					local f = workspace.CurrentCamera;
+					if f then
+						c.CFrame = CFrame.new(d.Position, d.Position + f.CFrame.LookVector)
+					end;
+					local c = a(d.Position, Vector3.new(0, -6, 0))
+					local a = a(d.Position, Vector3.new(0, -b, 0))
+					if c then
+						if os.clock() - h >= 1 then
+							g.LineVelocity = (a == nil and -1.5) or 1.5;
+							h = os.clock()
+						end
+					else
+						g.LineVelocity = 0
+					end
+				until not k(e, 10468665991).IsPlaying;
+				c:Destroy()
+				f:Destroy()
+				g:Destroy()
+			end
+		else
+			local a = o(e, 105442749844047)
+			a.Priority = Enum.AnimationPriority.Action4;
+			a:Play(0.1)
+			task.delay(.3, function()
+				a:Stop(.2)
+				local a = o(e, 134494086123052)
+				a.Priority = Enum.AnimationPriority.Action4;
+				a:Play(.2)
+				a.TimePosition = 2.75;
+				task.delay(1, a.Stop, a, 0.3)
+			end)
+		end
+	end
+end), "Demonic Arts")
+s(b.Humanoid.AnimationPlayed:Connect(function(a)
+	if a.Animation.AnimationId == "rbxassetid://10466974800" then
+		a:AdjustWeight(-99999, 0)
+		if b.Humanoid.FloorMaterial ~= Enum.Material.Air then
+			local a = o(e, 15290930205)
+			a.Priority = Enum.AnimationPriority.Action4;
+			a:Play(.1)
+			a:AdjustSpeed(.9)
+			a.TimePosition = .3;
+			n("cleave.mp3", 2, d)
+			local a = i.Cleave.Words:Clone()
+			a.Parent = d;
+			a.CFrame = d.CFrame;
+			game.Debris:AddItem(a, 2)
+			f.AttachTo(a, {
+				Part = d,
+				Offset = CFrame.new(0, 0, 3)
+			})
+			f.EmitFromAttribute(a)
+			f.DestroyByMaxLifetime(a)
+			local a = i.Cleave.MainSlash:Clone()
+			a.Parent = d;
+			a.CFrame = d.CFrame;
+			f.AttachTo(a, {
+				Part = d,
+				Offset = CFrame.identity * CFrame.new(0, 0, 2)
+			})
+			local b = a.cuts;
+			local c = a.cutsnable;
+			f.EmitFromAttribute(b)
+			f.DestroyByMaxLifetime(b)
+			f.EnableParticle(c, true)
+			task.delay(1.6, function()
+				f.EnableParticle(c, false)
+				game.Debris:AddItem(a, 1)
+			end)
+		else
+			local a = workspace.CurrentCamera;
+			local c = a.CameraType;
+			local c = a.CameraSubject;
+			n("cleave_air.mp3", 2, d)
+			d.CFrame = d.CFrame * CFrame.new(0, -3, 0)
+			local g = i.TeleportFX:Clone()
+			g.Parent = d;
+			g.CFrame = d.CFrame + d.CFrame.LookVector;
+			f.EmitFromAttribute(g)
+			f.DestroyByMaxLifetime(g)
+			local g = i.Cleave.Words:Clone()
+			g.Parent = d;
+			g.CFrame = d.CFrame;
+			f.AttachTo(g, {
+				Part = d,
+				Offset = CFrame.identity
+			})
+			f.EmitFromAttribute(g)
+			f.DestroyByMaxLifetime(g)
+			local g = i.Cleave.Fire:Clone()
+			g.Parent = d;
+			g.CFrame = d.CFrame * CFrame.new(0, 0, -3)
+			f.EnableParticle(g, true)
+			task.delay(1.8, function()
+				f.EnableParticle(g, false)
+				game.Debris:AddItem(g, 1)
+			end)
+			a.CameraSubject = g;
+			local f = g.CFrame.LookVector * -8 + Vector3.new(0, 3, 0)
+			local f = CFrame.lookAt(g.Position + f, g.Position)
+			Runner = game:GetService("RunService").Stepped:Connect(function()
+				if not f then
+					Runner:Disconnect()
+				end;
+				game.TweenService:Create(a, TweenInfo.new(0.3, Enum.EasingStyle.Linear, Enum.EasingDirection.Out), {
+					CFrame = f
+				}):Play()
+			end)
+			task.delay(0.5, function()
+				n("cleave_air_hit.mp3", 2, d)
+			end)
+			local f = o(e, 17363256069)
+			f.Priority = Enum.AnimationPriority.Action4;
+			f:Play(5)
+			f.TimePosition = 5;
+			local g = o(e, 116153572280464)
+			g.Priority = Enum.AnimationPriority.Action4;
+			g:Play()
+			v2 = Instance.new('BodyGyro', b.HumanoidRootPart)
+			v2.Name = 'Client'
+			v2.MaxTorque = Vector3.new(1, 1, 1) * 10 ^ 10;
+			v2.D = 70;
+			v2.P = 16000;
+			v2.CFrame = b.HumanoidRootPart.CFrame * CFrame.Angles(math.rad(-50), math.rad(0), math.rad(0))
+			task.wait(1.4)
+			d.Anchored = true;
+			f:Stop()
+			g:Stop()
+			a.CameraSubject = c;
+			Runner:Disconnect()
+			local a = o(e, 114095570398448)
+			a.Priority = Enum.AnimationPriority.Action4;
+			a:Play()
+			d.CFrame = b.Torso.CFrame;
+			v2:Destroy()
+			task.wait(.2)
+			d.Anchored = false
+		end
+	end
+end), "Cleave")
+s(b.Humanoid.AnimationPlayed:Connect(function(c)
+	if c.Animation.AnimationId == "rbxassetid://10471336737" then
+		c:AdjustWeight(-99999, 0)
+		if b.Humanoid.FloorMaterial ~= Enum.Material.Air then
+			n("fiendish.mp3", 2, d)
+			local a = o(e, 85025226664507)
+			a.Priority = Enum.AnimationPriority.Action4;
+			a:Play(.1)
+			a.TimePosition = 1.1
+		else
+			n("fiendish.mp3", 2, d)
+			local a = t(a)
+			if a then
+				local a = a.HumanoidRootPart;
+				d.CFrame = a.CFrame * CFrame.new(0, 1.5, 1.5) + Vector3.new(CFrame.lookAt(a.Position, d.Position))
+				local a = workspace.CurrentCamera
+			end;
+			local a = o(e, 18897118507)
+			a.Priority = Enum.AnimationPriority.Action4;
+			a:Play(.1)
+			a.TimePosition = 1.3;
+			local c = i.TeleportFX:Clone()
+			c.Parent = d;
+			c.CFrame = b.Torso.CFrame + d.CFrame.LookVector;
+			f.EmitFromAttribute(c)
+			f.DestroyByMaxLifetime(c)
+			task.delay(.2, function()
+				a:Stop(.1)
+				local a = o(e, 17838619895)
+				a.Priority = Enum.AnimationPriority.Action4;
+				a:Play(.1)
+				a.TimePosition = .5;
+				local a = d.CFrame * CFrame.new(0, -3, -4)
+				task.delay(0.3333333333333333, function()
+					local b = i.HeianDawn.Emit:Clone()
+					b.Parent = d;
+					b.CFrame = a + d.CFrame.LookVector;
+					f.EmitFromAttribute(b)
+					f.DestroyByMaxLifetime(b)
+					local b = i.HeianDawn.Text:Clone()
+					b.Parent = d;
+					b.CFrame = d.CFrame * CFrame.new(5.5, 0, 0) + d.CFrame.LookVector;
+					f.EmitFromAttribute(b)
+					f.DestroyByMaxLifetime(b)
+					local b = h.new()
+					for c = 1, 4 do
+						local c = Random.new():NextNumber(12, 18) * (Random.new():NextInteger(0, 1) == 0 and -1 or 1)
+						local d = Random.new():NextNumber(-8, 12)
+						local e = Random.new():NextNumber(12, 18) * (Random.new():NextInteger(0, 1) == 0 and -1 or 1)
+						local a, a = v({
+							["Start"] = (a * CFrame.new(-c, -d, -e)).Position,
+							["End"] = (a * CFrame.new(c, d, e)).Position,
+							["Info"] = {
+								["Thickness"] = 0.75,
+								["PulseLength"] = 4,
+								["PulseSpeed"] = 4,
+								["MaxRadius"] = 8,
+								["AnimationSpeed"] = 12
+							}
+						})
+						b:Add(function()
+							a()
+						end)
+					end;
+					for c = 1, 3 do
+						local c = Random.new():NextNumber(18, 36) * (Random.new():NextInteger(0, 1) == 0 and -1 or 1)
+						local d = Random.new():NextNumber(6, 12)
+						local e = Random.new():NextNumber(2, 12) * (Random.new():NextInteger(0, 1) == 0 and -1 or 1)
+						local a, a = v({
+							["Start"] = a.Position,
+							["End"] = (a * CFrame.new(c, d, e)).Position,
+							["Info"] = {
+								["Thickness"] = 1.75,
+								["MaxRadius"] = 16,
+								["PulseLength"] = 4,
+								["PulseSpeed"] = 12,
+								["AnimationSpeed"] = 64
+							}
+						})
+						b:Add(function()
+							a()
+						end)
+					end;
+					n("blackflash.mp3", 3, d)
+					task.wait(1)
+					b:Destroy()
+				end)
+			end)
+		end
+	end
+end), "Fiendish Strike")
+s(b.Humanoid.AnimationPlayed:Connect(function(a)
+	if a.Animation.AnimationId == "rbxassetid://12510170988" then
+		a:AdjustWeight(-99999, 0)
+		local a = o(e, 12309835105)
+		a.Priority = Enum.AnimationPriority.Action4;
+		a:Play(.1)
+		a:AdjustSpeed(.9)
+		a.TimePosition = .3;
+		task.spawn(function()
+			d.Anchored = true;
+			task.wait(.9)
+			d.Anchored = false
+		end)
+		n("kamutoke.mp3", 3, d)
+		task.wait(.5)
+		local a = i.Kamutoke.Beam:Clone()
+		a.Parent = d;
+		a.CFrame = d.CFrame * CFrame.new(0, -3, -4) + d.CFrame.LookVector;
+		f.EmitFromAttribute(a)
+		f.DestroyByMaxLifetime(a)
+		local a = i.Kamutoke.Center:Clone()
+		a.Parent = d;
+		a.CFrame = d.CFrame * CFrame.new(0, -3, -4) + d.CFrame.LookVector;
+		f.EmitFromAttribute(a)
+		f.DestroyByMaxLifetime(a)
+		local a = i.Kamutoke.Ground:Clone()
+		a.Parent = d;
+		a.CFrame = d.CFrame * CFrame.new(0, -3, -4) + d.CFrame.LookVector;
+		f.EmitFromAttribute(a)
+		f.DestroyByMaxLifetime(a)
+		n("kamutoke_start.mp3", 3, d)
+		n("kamutoke_hit.mp3", 3, d)
+	end
+end), "Kamutoke")
+s(b.Humanoid.AnimationPlayed:Connect(function(a)
+	if a.Animation.AnimationId == "rbxassetid://15955393872" then
+		a:AdjustWeight(-99999, 0)
+		n("wall_windup.mp3", 2, d)
+		local a = o(e, 16062712948)
+		a.Priority = Enum.AnimationPriority.Action4;
+		a:Play(0.1)
+		a:AdjustSpeed(1.5)
+		a.TimePosition = 2;
+		task.wait(1.5)
+		n("wall.mp3", 2, d)
+		local a = i.Cleave.Slash:Clone()
+		a.Parent = d;
+		a.CFrame = d.CFrame * CFrame.new(0, .4, -7)
+		f.EnableParticle(a, true)
+		task.delay(1.3, function()
+			f.EnableParticle(a, false)
+			game.Debris:AddItem(a, 3)
+		end)
+		local a = i.Cleave.SlashLayer:Clone()
+		a.Parent = d;
+		a.CFrame = d.CFrame * CFrame.new(0, .4, -7)
+		f.EnableParticle(a, true)
+		task.delay(1.3, function()
+			f.EnableParticle(a, false)
+			game.Debris:AddItem(a, 3)
+		end)
+	end
+end), "WallCombo")
+s(b.Humanoid.AnimationPlayed:Connect(function(b)
+	if b.Animation.AnimationId == "rbxassetid://12447707844" then
+		n("ult.mp3", 2, d)
+		ultconn = workspace.DescendantAdded:Connect(function(a)
+			if a:IsA("Sound") then
+				if a.SoundId == "rbxassetid://14762034452" or a.SoundId == "rbxassetid://12333042986" then
+					a.Volume = 0;
+					game:GetService("RunService").RenderStepped:Wait()
+					a:Destroy()
+				end
+			end
+		end)
+		local c = o(e, 106128760138039)
+		c.Priority = Enum.AnimationPriority.Action4;
+		c:Play(.1)
+		c.TimePosition = .4;
+		task.wait(.5)
+		local e = i.Ultimate:Clone()
+		e.Parent = d;
+		e.CFrame = d.CFrame;
+		f.EmitFromAttribute(e)
+		f.DestroyByMaxLifetime(e)
+		b.Stopped:Wait()
+		c:Stop(.2)
+		ultconn:Disconnect()
+		task.wait(.3)
+		for a, a in pairs(a.Backpack:GetChildren()) do
+			q(a)
+		end
+	end
+end), "Ultimate")
+s(b.Humanoid.AnimationPlayed:Connect(function(a)
+	if a.Animation.AnimationId == "rbxassetid://140164642047188" then
+		a:AdjustWeight(-99999, 0)
+		for a, a in ipairs(game:GetDescendants()) do
+			if a:IsA("Sound") then
+				if a.SoundId == "rbxassetid://124500262760328" or a.SoundId == "rbxassetid://86719701897680" or a.SoundId == "rbxassetid://130981971650660" or a.SoundId == "rbxassetid://110971874775939" or a.SoundId == "rbxassetid://138606736980530" then
+					a.Volume = 0;
+					game:GetService("RunService").RenderStepped:Wait()
+					a:Destroy()
+				end
+			end
+		end;
+		ultconn = game.DescendantAdded:Connect(function(a)
+			if a:IsA("Sound") then
+				if a.SoundId == "rbxassetid://124500262760328" or a.SoundId == "rbxassetid://86719701897680" or a.SoundId == "rbxassetid://130981971650660" or a.SoundId == "rbxassetid://110971874775939" or a.SoundId == "rbxassetid://138606736980530" then
+					a.Volume = 0;
+					game:GetService("RunService").RenderStepped:Wait()
+					a:Destroy()
+				end
+			end
+		end)
+		task.wait(.3)
+		n("ult_uppercut.mp3", 2, d)
+		task.delay(1, function()
+			n("ult_grind.mp3", 2, d)
+			task.delay(.4, function()
+				local a = i.DevilThrow.Slam:Clone()
+				a.Parent = d;
+				a.CFrame = d.CFrame * CFrame.new(0, -3, 0) + d.CFrame.LookVector;
+				f.EmitFromAttribute(a)
+				f.DestroyByMaxLifetime(a)
+				local a = u(d)
+				local b = Instance.new("LinearVelocity")
+				b.Attachment0 = a;
+				b.MaxForce = math.huge;
+				b.VectorVelocity = d.CFrame.LookVector * 50;
+				b.Parent = d;
+				local c = Instance.new("AngularVelocity")
+				c.Attachment0 = a;
+				c.MaxTorque = math.huge;
+				c.AngularVelocity = Vector3.zero;
+				c.Parent = d;
+				task.delay(.3, function()
+					b.VectorVelocity = d.CFrame.LookVector * 100;
+					local a = i.DevilThrow.Trail:Clone()
+					a.Parent = d;
+					a.CFrame = d.CFrame + d.CFrame.LookVector;
+					f.AttachTo(a, {
+						Part = d,
+						Offset = CFrame.new(0, 3, 0)
+					})
+					f.EnableParticle(a, true)
+					game.TweenService:Create(b, TweenInfo.new(4.5, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out), {
+						VectorVelocity = d.CFrame.LookVector
+					}):Play()
+					task.delay(1.9, function()
+						f.EnableParticle(a, false)
+						game.Debris:AddItem(a, 2)
+						b:Destroy()
+						c:Destroy()
+					end)
+				end)
+			end)
+		end)
+		local b = o(e, 112620365240235)
+		b.Priority = Enum.AnimationPriority.Action4;
+		b:Play(.1)
+		b:AdjustSpeed(.8)
+		b.TimePosition = .3;
+		task.wait(4.5)
+		n("ult_end.mp3", 2, d)
+		b:Stop()
+		b = o(e, 89044067797964)
+		b.Priority = Enum.AnimationPriority.Action4;
+		b:Play(.1)
+		b:AdjustSpeed(.8)
+		task.wait(1)
+		b:Stop()
+		local c = i.TeleportFX:Clone()
+		c.Parent = d;
+		c.CFrame = d.CFrame + d.CFrame.LookVector;
+		f.EmitFromAttribute(c)
+		f.DestroyByMaxLifetime(c)
+		b = o(e, 105811521074269)
+		b.Priority = Enum.AnimationPriority.Action4;
+		b:Play(.1)
+		b:AdjustSpeed(1.1)
+		task.wait(.2)
+		local b = u(d)
+		local c = Instance.new("LinearVelocity")
+		c.Attachment0 = b;
+		c.MaxForce = math.huge;
+		c.VectorVelocity = d.CFrame.LookVector * 70;
+		c.Parent = d;
+		local e = Instance.new("AngularVelocity")
+		e.Attachment0 = b;
+		e.MaxTorque = math.huge;
+		e.AngularVelocity = Vector3.zero;
+		e.Parent = d;
+		game.TweenService:Create(c, TweenInfo.new(2, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out), {
+			VectorVelocity = d.CFrame.LookVector
+		}):Play()
+		task.delay(2, function()
+			c:Destroy()
+			e:Destroy()
+		end)
+		a.Stopped:Wait()
+		ultconn:Disconnect()
+	end
+end), "UltUppercut")
+s(b.Humanoid.AnimationPlayed:Connect(function(c)
+	if c.Animation.AnimationId == "rbxassetid://11343318134" then
+		c:AdjustWeight(-99999, 0)
+		ultconn = game.DescendantAdded:Connect(function(a)
+			if a:IsA("Sound") then
+				if a.SoundId == "rbxassetid://11344413519" or a.SoundId == "rbxassetid://11343517506" or a.SoundId == "rbxassetid://11344457907" or a.SoundId == "rbxassetid://12290525938" or a.SoundId == "rbxassetid://11345993913" then
+					a.Volume = 0;
+					game:GetService("RunService").RenderStepped:Wait()
+					a:Destroy()
+				end
+			end
+		end)
+		local g = workspace.CurrentCamera;
+		local h = g.CFrame;
+		g.CameraType = Enum.CameraType.Custom;
+		g.CameraSubject = b.Humanoid;
+		g.CFrame = h;
+		a.CameraMode = Enum.CameraMode.Classic;
+		b.Head.Anchored = false;
+		local b = i.Cleave.Bait:Clone()
+		b.Parent = d;
+		f.AttachTo(b, {
+			Part = d,
+			Offset = CFrame.identity
+		})
+		f.EnableParticle(b, true)
+		task.delay(10, function()
+			f.EnableParticle(b, false)
+			game.Debris:AddItem(b, 1)
+		end)
+		e2 = o(e, 120001337057214)
+		e2.Priority = Enum.AnimationPriority.Action4;
+		e2:Play(.1)
+		e2:AdjustSpeed(.4)
+		c.Stopped:Wait()
+		ultconn:Disconnect()
+		for a, a in pairs(a.Backpack:GetChildren()) do
+			p(a)
+		end
+	end
+end), "DC")
+s(b.Humanoid.AnimationPlayed:Connect(function(c)
+	if c.Animation.AnimationId == "rbxassetid://11365563255" then
+		c:AdjustWeight(-99999, 0)
+		l()
+		tableflipconn = workspace.DescendantAdded:Connect(function(a)
+			if a:IsA("Sound") then
+				if a.SoundId == "rbxassetid://14762092682" or a.SoundId == "rbxassetid://14762632034" or a.SoundId == "rbxassetid://14761553780" then
+					a.Volume = 0;
+					game:GetService("RunService").RenderStepped:Wait()
+					a:Destroy()
+				end
+			end
+		end)
+		local c = o(e, 17861840167)
+		c.Priority = Enum.AnimationPriority.Action4;
+		c:Play(.3)
+		c:AdjustSpeed(.2)
+		local c = i.Domain.DomainModel:Clone()
+		c.Parent = b;
+		c.RootPart.CFrame = d.CFrame * CFrame.new(0, 0, 60)
+		local e = i.Domain.Startup:Clone()
+		e.Parent = d;
+		e.CFrame = d.CFrame;
+		f.EmitFromAttribute(e)
+		f.DestroyByMaxLifetime(e)
+		n("domain.mp3", 2.5, d)
+		task.wait(1)
+		n("fuga_startup.mp3", 2, d)
+		local e = Instance.new("Folder")
+		e.Name = "SukunaFX"
+		e.Parent = game.Lighting;
+		for a, a in ipairs(i.Domain.Skybox:GetChildren()) do
+			a.Parent = e
+		end;
+		for a, a in ipairs(c.Effects.Enabled:GetChildren()) do
+			a.CFrame = c.RootPart.CFrame
+		end;
+		f.EnableParticle(c.Effects.Enabled, true)
+		local g = i.Open.Kanji:Clone()
+		g.Parent = d;
+		g.CFrame = d.CFrame;
+		f.EmitFromAttribute(g)
+		f.DestroyByMaxLifetime(g)
+		local g = i.Open.Ground:Clone()
+		g.Parent = d;
+		g.CFrame = d.CFrame;
+		f.AttachTo(g, {
+			Part = d,
+			Offset = CFrame.identity
+		})
+		f.EnableParticle(g, true)
+		task.spawn(function()
+			local a = i.Open.LArm:Clone()
+			a.Parent = b["Left Arm"]
+			a.CFrame = b["Left Arm"].CFrame;
+			f.AttachTo(a, {
+				Part = b["Left Arm"],
+				Offset = CFrame.identity
+			})
+			local c = i.Open.RArm:Clone()
+			c.Parent = b["Right Arm"]
+			c.CFrame = b["Right Arm"].CFrame;
+			f.AttachTo(c, {
+				Part = b["Right Arm"],
+				Offset = CFrame.identity
+			})
+			task.wait(6)
+			c:Destroy()
+			a:Destroy()
+		end)
+		task.delay(5, function()
+			f.EnableParticle(g, false)
+			game.Debris:AddItem(g, 2)
+		end)
+		task.delay(2, function()
+			local a = i.Open.UltArrow:Clone()
+			a.Parent = b;
+			a.ArrowPart.Anchored = true;
+			local c = os.clock()
+			repeat
+				task.wait()
+				a.ArrowPart.CFrame = b["Left Arm"].CFrame * CFrame.Angles(math.rad(90), 0, 0)
+			until os.clock() - c >= 3;
+			game.TweenService:Create(a.ArrowPart, TweenInfo.new(1), {
+				CFrame = a.ArrowPart.CFrame * CFrame.new(0, 0, 100)
+			}):Play()
+			task.wait(1)
+			a:Destroy()
+		end)
+		task.wait(5)
+		n("fuga.mp3", 2, d)
+		local b = i.Open.Release:Clone()
+		b.Parent = d;
+		b.CFrame = d.CFrame;
+		f.EmitFromAttribute(b)
+		f.DestroyByMaxLifetime(b)
+		local b = i.Open.Ready:Clone()
+		b.Parent = d;
+		b.CFrame = d.CFrame;
+		f.EmitFromAttribute(b)
+		f.DestroyByMaxLifetime(b)
+		task.wait(1)
+		for a, a in pairs(a.Backpack:GetChildren()) do
+			p(a)
+		end;
+		n("fuga_nuke.mp3", 5, workspace)
+		local b = i.Open.OrbExplosion:Clone()
+		b.Parent = d;
+		b.CFrame = d.CFrame * CFrame.new(0, 0, -100)
+		f.EmitFromAttribute(b)
+		f.DestroyByMaxLifetime(b)
+		local b = i.Open.ExplosionPillar:Clone()
+		b.Parent = d;
+		b:PivotTo(d.CFrame * CFrame.new(0, 0, -100))
+		local g = b:GetScale()
+		b:ScaleTo(g / 4)
+		local h = Instance.new("NumberValue")
+		h.Value = g / 4;
+		h.Parent = b;
+		h.Changed:Connect(function(a)
+			b:ScaleTo(a)
+		end)
+		local g = game.TweenService:Create(h, TweenInfo.new(7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Value = g
+		})
+		g:Play()
+		task.delay(5, function()
+			game.Debris:AddItem(b, 1)
+		end)
+		task.wait(5.7)
+		f.EnableParticle(c.Effects.Enabled, false)
+		n("domain_break.mp3", 3.5, workspace)
+		local b = Instance.new("ScreenGui")
+		b.IgnoreGuiInset = true;
+		b.ResetOnSpawn = false;
+		b.Parent = a.PlayerGui;
+		local a = Instance.new("Frame")
+		a.Size = UDim2.fromScale(1, 1)
+		a.BackgroundColor3 = Color3.new(1, 1, 1)
+		a.Parent = b;
+		game.TweenService:Create(a, TweenInfo.new(1, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+			BackgroundTransparency = 0
+		}):Play()
+		task.delay(0.6, function()
+			game.TweenService:Create(a, TweenInfo.new(1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				BackgroundTransparency = 1
+			}):Play()
+		end)
+		task.delay(1.1, function()
+			b:Destroy()
+		end)
+		task.wait(.3)
+		e:Destroy()
+		for a = 1, 100 do
+			local a = Instance.new("WedgePart", workspace.Thrown)
+			a.Size = Vector3.new(0.4, 1, 1)
+			a.BrickColor = BrickColor.new("Institutional white")
+			a.Material = Enum.Material.Glass;
+			local b = CFrame.Angles;
+			local c = Random.new():NextNumber(0, 360)
+			local c = math.rad(c)
+			local e = Random.new():NextNumber(0, 360)
+			local e = math.rad(e)
+			local f = Random.new():NextNumber(0, 360)
+			a.CFrame = d.CFrame * b(c, e, (math.rad(f))) * CFrame.new(0, 0, -40)
+			a.CanCollide = true;
+			a.CastShadow = false;
+			a.Anchored = false;
+			a.Transparency = 0.4;
+			a.Velocity = a.CFrame.LookVector * 100;
+			task.delay(4, function()
+				game.TweenService:Create(a, TweenInfo.new(1), {
+					["Transparency"] = 1
+				}):Play()
+				task.delay(1, a.Destroy, a)
+			end)
+		end;
+		c:Destroy()
+	end
+end), "FugaNuke")
+s(b.Humanoid.AnimationPlayed:Connect(function(c)
+	if c.Animation.AnimationId == "rbxassetid://12983333733" then
+		c:AdjustWeight(-99999, 0)
+		l()
+		m()
+		seriousconn = workspace.DescendantAdded:Connect(function(a)
+			if a:IsA("Sound") then
+				if a.SoundId == "rbxassetid://12982187957" or a.SoundId == "rbxassetid://12982132685" or a.SoundId == "rbxassetid://12982132788" then
+					a.Volume = 0;
+					game:GetService("RunService").RenderStepped:Wait()
+					a:Destroy()
+				end
+			end
+		end)
+		local e = o(e, 17861840167)
+		e.Priority = Enum.AnimationPriority.Action4;
+		e:Play(.3)
+		e:AdjustSpeed(.3)
+		n("fire_arrow.mp3", 2, d)
+		task.delay(2, function()
+			local a = i.Open.FireArrow:Clone()
+			a.Parent = b;
+			a.ArrowPart.Anchored = true;
+			local c = os.clock()
+			repeat
+				task.wait()
+				a.ArrowPart.CFrame = b["Left Arm"].CFrame * CFrame.Angles(math.rad(90), 0, 0)
+			until os.clock() - c >= 3;
+			game.TweenService:Create(a.ArrowPart, TweenInfo.new(3), {
+				CFrame = a.ArrowPart.CFrame * CFrame.new(0, 0, 1000)
+			}):Play()
+			task.wait(2)
+			a:Destroy()
+		end)
+		task.wait(6)
+		n("fire_release.mp3", 2, d)
+		n("fire_explode.mp3", 1, d)
+		local b = i.Open.Release:Clone()
+		b.Parent = d;
+		b.CFrame = d.CFrame;
+		f.EmitFromAttribute(b)
+		f.DestroyByMaxLifetime(b)
+		local b = i.Open.OrbExplosion:Clone()
+		b.Parent = d;
+		b.CFrame = d.CFrame;
+		f.EmitFromAttribute(b)
+		f.DestroyByMaxLifetime(b)
+		c.Stopped:Wait()
+		seriousconn:Disconnect()
+		for a, a in pairs(a.Backpack:GetChildren()) do
+			p(a)
+		end
+	end
+end), "Fuga")
+b.Humanoid.Died:Connect(function()
+	r()
+end)
